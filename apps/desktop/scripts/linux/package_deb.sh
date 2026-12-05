@@ -16,7 +16,7 @@ EXTRA_RECOMMENDATION="${4:-}"
 
 PKG_NAME="crossdesk"
 VIRTUAL_PACKAGE_NAME="crossdesk-virtual-desktop-xfce"
-APP_NAME="CrossDesk"
+APP_NAME="竹络远程"
 MAINTAINER="Junkun Di <junkun.di@hotmail.com>"
 DESCRIPTION="A simple cross-platform remote desktop client."
 ALSA_RUNTIME_DEP="libasound2 | libasound2t64"
@@ -185,7 +185,7 @@ EOF
 cat > "$DESKTOP_DIR/$PKG_NAME-remote-control.desktop" <<EOF
 [Desktop Entry]
 Version=1.0
-Name=$APP_NAME Remote Control
+Name=$APP_NAME 远程控制
 Comment=Active CrossDesk remote control sessions
 Exec=/usr/bin/$PKG_NAME
 Icon=$PKG_NAME

@@ -75,13 +75,15 @@ jobs:
       - name: Capture UI screenshots
         run: |
           mkdir -p shots
+          # Slint is built shared, so the runtime needs every xmake package libdir.
+          export LD_LIBRARY_PATH="$(find "$HOME/.xmake/packages" -name '*.so*' -printf '%h\n' 2>/dev/null | sort -u | tr '\n' ':')$(pwd)/build/linux/x86_64/release"
           Xvfb :99 -screen 0 1600x1000x24 >/dev/null 2>&1 &
           sleep 2
           export DISPLAY=:99
           ./build/linux/x86_64/release/crossdesk >app.log 2>&1 &
-          sleep 30
+          sleep 40
           import -window root shots/01-main.png || true
-          xdotool search --name "CrossDesk" >windows.txt 2>/dev/null || true
+          xdotool search --name "竹络远程" >windows.txt 2>/dev/null || true
           cat windows.txt || true
           tail -40 app.log || true
 
@@ -93,4 +95,5 @@ jobs:
             shots/
             app.log
             windows.txt
+            build/linux/x86_64/release/crossdesk
           if-no-files-found: warn
