@@ -1,3 +1,4 @@
+import { UiFont } from "ui_font.slint";
 import { SurfaceSeparator, FlatSurface, UiSurface } from "ui_surface.slint";
 import { UiRadius } from "ui_radius.slint";
 import { ScrollView, Slider } from "std-widgets.slint";
@@ -405,6 +406,7 @@ component VideoSettingRow inherits StreamSettingRow {
 struct NativeCursorFrame { x: length, y: length, width: length, height: length }
 
 export component StreamWindow inherits Window {
+    default-font-family: UiFont.sans;
     in property <string> session-title: "CrossDesk";
     title: root.session-title;
     icon: @image-url("../../../resources/linux/crossdesk_256x256.png");

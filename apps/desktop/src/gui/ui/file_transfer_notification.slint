@@ -1,9 +1,11 @@
+import { UiFont } from "ui_font.slint";
 import { SurfaceSeparator, UiSurface } from "ui_surface.slint";
 import { FileTransferEntry } from "stream_window.slint";
 import { DialogSurface, FontAwesomeIcons, IconButton, ImGuiFontStyle } from "common.slint";
 import { WorkbenchStyle, WorkbenchButton } from "workbench_controls.slint";
 
 export component FileTransferNotification inherits Window {
+    default-font-family: UiFont.sans;
     title: "CrossDesk";
     icon: @image-url("../../../resources/linux/crossdesk_256x256.png");
     preferred-width: 360px;

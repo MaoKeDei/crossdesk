@@ -5,8 +5,7 @@
 #include <cctype>
 #include <climits>
 #include <cstdio>
-extern unsigned char fa_solid_900_ttf[];
-extern unsigned int fa_solid_900_ttf_len;
+#include "app_fonts.h"
 #include "ui/model_update.h"
 #include "localization.h"
 #include "application/window_geometry.h"
@@ -58,8 +57,7 @@ FileBrowserWindow::FileBrowserWindow(FileTransferManager& transfers, std::string
       connection_generation_(transfers_.browser().Generation(remote_)),
       chinese_(language == 0 || language == 3) {
   transfers_.browser().TakeEvents(remote_);
-  window_->window().window_handle().register_font_from_data(
-      fa_solid_900_ttf, fa_solid_900_ttf_len);
+  RegisterAppFonts(window_->window());
   // Resolve the native frame at its final size while it is still hidden.
   // Otherwise show() applies the preferred size after we have centered it.
   window_->window().set_size(slint::LogicalSize({900, 620}));

@@ -41,7 +41,7 @@
 #include <vector>
 
 #include "crossdesk_ui.h"
-#include "fa_solid_900.h"
+#include "app_fonts.h"
 #include "features/about/about_catalog.h"
 #include "features/feedback/diagnostic_export.h"
 #include "features/file_transfer/transfer_notification_layout.h"
@@ -464,13 +464,7 @@ ui::TrustedDeviceEntry TrustRow(const TrustedDevices::Device& device,
       UiText(device.name.empty() ? id : device.name), UiText(id), {}};
 }
 
-void RegisterFontAwesome(slint::Window& window) {
-  if (const auto error = window.window_handle().register_font_from_data(
-          fa_solid_900_ttf, fa_solid_900_ttf_len)) {
-    LOG_ERROR("Failed to register Font Awesome for Slint window: {}",
-              error->data());
-  }
-}
+void RegisterFonts(slint::Window& window) { RegisterAppFonts(window); }
 
 std::string FormatPeerId(const char* id) {
   if (!id) {
@@ -1825,7 +1819,7 @@ void GuiApplication::InitializeUi() {
   ui_->main->set_wayland_notice_open(is_wayland_session);
 #endif
   ui_->main->set_release_note_blocks(ui_->release_note_blocks_model);
-  RegisterFontAwesome(ui_->main->window());
+  RegisterFonts(ui_->main->window());
   ui_->main->set_recent_connections(ui_->recent_model);
   LoadHistoryWorkspace();
   ui_->wall->set_gallery_tiles(ui_->gallery_model);
@@ -1836,7 +1830,7 @@ void GuiApplication::InitializeUi() {
   ui_->wall->set_wayland_titlebar(ui_->main->get_wayland_titlebar());
   ui_->wall->set_release_note_blocks(ui_->release_note_blocks_model);
   ui_->wall->set_update_open(false);
-  RegisterFontAwesome(ui_->wall->window());
+  RegisterFonts(ui_->wall->window());
   // The first DeskHub window is 960 x 720 logical pixels including its titlebar.
   // Slint sizes the client area, which excludes native window decorations.
   auto default_gallery_size =
@@ -4888,7 +4882,7 @@ void GuiApplication::InitializeStreamWindow(StreamView& view) {
   stream->set_fullscreen_shortcut_label("Globe+F");
 #endif
   stream->set_control_hand_cursor_supported(SupportsControlHandCursor(ui_->main->window()));
-  RegisterFontAwesome(stream->window());
+  RegisterFonts(stream->window());
   ui_localization::ApplyStreamWindowStrings(stream, localization_language_index_);
   stream->set_displays(view.display_model);
   stream->set_remote_resolutions(view.resolution_model);
@@ -5669,7 +5663,7 @@ void GuiApplication::SyncClipboardNotification() {
     ui_->clipboard_notification.emplace(ui::ClipboardFileNotification::create());
     ui_->clipboard_notification_id = snapshot->id;
     auto& component = *ui_->clipboard_notification;
-    RegisterFontAwesome(component->window());
+    RegisterFonts(component->window());
     const auto action = [this, id = snapshot->id] {
       const auto current = clipboard_.NotificationSnapshot();
       if (!current || current->id != id) return;
@@ -5879,7 +5873,7 @@ void GuiApplication::SyncFileTransferNotifications() {
   if (created) {
     ui_->transfer_window.emplace(ui::FileTransferNotification::create());
     auto& window = *ui_->transfer_window;
-    RegisterFontAwesome(window->window());
+    RegisterFonts(window->window());
     const auto dismiss = [this] {
       for (const auto id : ui_->visible_transfer_ids)
         ui_->transfer_notifications.at(id).presentation.dismissed = true;

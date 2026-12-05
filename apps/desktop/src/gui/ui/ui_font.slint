@@ -1,0 +1,9 @@
+// HarmonyOS Sans is the product text face. Huawei publishes the family for
+// free commercial use and embedding, and the desktop client registers the
+// Regular/Bold instances for every window in RegisterAppFonts().
+// Keep the family names here so window roots only need one binding.
+export global UiFont {
+    out property <string> sans: "HarmonyOS Sans SC";
+    out property <string> icons: "Font Awesome 6 Free";
+    out property <string> spacing: "CrossDesk Message Spacing";
+}

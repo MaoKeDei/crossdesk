@@ -1,3 +1,4 @@
+import { UiFont } from "ui_font.slint";
 import { ScrollView, ListView, Spinner } from "std-widgets.slint";
 import { WorkbenchStyle, WorkbenchButton, WorkbenchCard } from "workbench_controls.slint";
 import { FlatSurface, UiSurface, SurfaceSeparator } from "ui_surface.slint";
@@ -485,6 +486,7 @@ component BrowserPane inherits WorkbenchCard {
 }
 
 export component FileBrowserWindow inherits Window {
+    default-font-family: UiFont.sans;
     title: root.chinese ? "文件传输" : "File transfer";
     icon: @image-url("../../../resources/linux/crossdesk_256x256.png");
     preferred-width: 900px; preferred-height: 620px;

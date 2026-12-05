@@ -1,3 +1,4 @@
+import { UiFont } from "ui_font.slint";
 import { SurfaceSeparator, FlatSurface, UiSurface } from "ui_surface.slint";
 import { TrustedDevicesDialog, TrustedDeviceEntry, TrustStrings } from "trusted_devices.slint";
 import { ControllerEntry, ServerPanel, ServerStrings } from "server_window.slint";
@@ -460,6 +461,7 @@ component PasswordInput inherits FlatSurface {
 }
 
 export component MainWindow inherits Window {
+    default-font-family: UiFont.sans;
     title: root.window-title;
     out property <string> window-title: root.gallery-mode ? "CrossDesk " + GalleryStrings.texts[54] : "CrossDesk";
     icon: @image-url("../../../resources/linux/crossdesk_256x256.png");
