@@ -30,6 +30,7 @@ jobs:
             libxrandr-dev libxfixes-dev libxcursor-dev \
             libdbus-1-dev libfuse-dev libfuse3-dev libatspi2.0-dev \
             libfribidi-dev libdrm-dev libpipewire-0.3-dev libudev-dev \
+            libpcre2-dev \
             xvfb xdotool imagemagick fonts-noto-cjk \
             xutils-dev libxss-dev autoconf automake libtool gettext nasm \
             python3-pip python3-venv
