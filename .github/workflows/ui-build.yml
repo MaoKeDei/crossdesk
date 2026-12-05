@@ -26,7 +26,16 @@ jobs:
             libxcb-keysyms1-dev libxcb-randr0-dev libxcb-render-util0-dev \
             libxcb-shape0-dev libxcb-sync-dev libxcb-xfixes0-dev libxcb-xkb-dev \
             libasound2-dev libfuse2 libgtk-3-dev libssl-dev \
-            xvfb xdotool imagemagick fonts-noto-cjk
+            xvfb xdotool imagemagick fonts-noto-cjk \
+            xutils-dev libxss-dev meson autoconf automake libtool gettext \
+            python3-pip python3-venv
+
+      - name: Restore xmake package cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.xmake
+          key: xmake-${{ runner.os }}-${{ hashFiles('apps/desktop/xmake/options.lua', 'deps/thirdparty/**/xmake.lua') }}
+          restore-keys: xmake-${{ runner.os }}-
 
       - name: Install xmake from source
         run: |
