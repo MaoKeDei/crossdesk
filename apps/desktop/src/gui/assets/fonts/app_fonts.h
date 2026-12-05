@@ -5,6 +5,8 @@
 
 #include <slint.h>
 
+// Definitions live in gui_application.cpp; including the font headers in more
+// than one translation unit would emit duplicate arrays.
 // Font Awesome icon face.
 extern unsigned char fa_solid_900_ttf[];
 extern unsigned int fa_solid_900_ttf_len;

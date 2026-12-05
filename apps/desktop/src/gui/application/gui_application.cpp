@@ -42,6 +42,9 @@
 
 #include "crossdesk_ui.h"
 #include "app_fonts.h"
+#include "harmonyos_sans_sc_bold.h"
+#include "harmonyos_sans_sc_regular.h"
+#include "fa_solid_900.h"
 #include "features/about/about_catalog.h"
 #include "features/feedback/diagnostic_export.h"
 #include "features/file_transfer/transfer_notification_layout.h"
