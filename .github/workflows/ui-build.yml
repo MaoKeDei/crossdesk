@@ -60,7 +60,9 @@ jobs:
 
       - name: Build desktop client
         run: |
-          xmake f -m release -y
+          # The glib built from source here is static and its pcre2 dependency
+          # is not propagated onto the final link line, so pass it explicitly.
+          xmake f -m release -y --ldflags=-lpcre2-8
           xmake -y -j4
 
       - name: Save xmake package cache
