@@ -267,7 +267,10 @@ std::filesystem::path WindowDirectory(const std::string& bus, const std::string&
     const char* uri = nullptr;
     dbus_message_iter_get_basic(&urls, &uri);
     // The API lists every tab. Ambiguous windows cannot identify a drop target.
-    if (dbus_message_iter_next(&urls) || !std::string_view(uri).starts_with("file:///")) return {};
+    // desktop_common is built as C++17, where string_view has no starts_with().
+    if (dbus_message_iter_next(&urls) ||
+        std::string_view(uri).rfind("file:///", 0) != 0)
+      return {};
     char* decoded = dbus_address_unescape_value(uri + 7, nullptr);
     if (!decoded) return {};
     std::filesystem::path result(decoded);
