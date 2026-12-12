@@ -77,23 +77,23 @@ jobs:
           mkdir -p shots
           # Slint is built shared, so the runtime needs every xmake package libdir.
           export LD_LIBRARY_PATH="$(find "$HOME/.xmake/packages" -name '*.so*' -printf '%h\n' 2>/dev/null | sort -u | tr '\n' ':')$(pwd)/build/linux/x86_64/release"
+          apt-get install -y -qq openbox >/dev/null 2>&1 || true
           Xvfb :99 -screen 0 1600x1000x24 >/dev/null 2>&1 &
           sleep 2
           export DISPLAY=:99
+          openbox >/dev/null 2>&1 &
+          sleep 2
           ./build/linux/x86_64/release/crossdesk >app.log 2>&1 &
           sleep 45
           WID=$(xdotool search --name "竹络远程" | head -1)
           echo "window id $WID" >windows.txt
-          xdotool windowsize "$WID" 1280 860 || true
-          xdotool windowactivate "$WID" || true
+          timeout 20 xdotool windowsize "$WID" 1280 860 || true
           sleep 2
           # the updater pops a release-notes dialog on start; close it first
-          xdotool key --clearmodifiers Escape || true
+          timeout 10 xdotool key --clearmodifiers Escape || true
           sleep 2
-          import -window "$WID" shots/01-main.png || import -window root shots/01-main.png || true
-          xdotool windowactivate "$WID" || true
-          sleep 1
-          import -window root shots/02-desktop.png || true
+          timeout 30 import -window "$WID" shots/01-main.png ||             timeout 30 import -window root shots/01-main.png || true
+          timeout 30 import -window root shots/02-desktop.png || true
           tail -40 app.log || true
 
       - uses: actions/upload-artifact@v4
