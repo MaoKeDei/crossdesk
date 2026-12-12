@@ -1,0 +1,80 @@
+name: windows-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "win-build"
+
+permissions:
+  contents: read
+
+env:
+  XMAKE_GLOBALDIR: D:\xmake_global
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Initialize submodules
+        run: git submodule update --init --recursive
+
+      - name: Cache xmake dependencies
+        uses: actions/cache@v4
+        with:
+          path: D:\xmake_global\.xmake\packages
+          key: windows-xmake-deps-${{ hashFiles('apps/desktop/xmake/options.lua', 'deps/thirdparty/**/xmake.lua', 'deps/**/xmake.lua') }}
+          restore-keys: |
+            windows-xmake-deps-
+
+      - name: Ensure minimum Xmake version
+        uses: ./.github/actions/ensure-xmake
+        with:
+          minimum-version: "3.1.1"
+
+      - name: Ensure NSIS
+        shell: pwsh
+        run: |
+          $nsis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          if (!(Test-Path -LiteralPath $nsis)) {
+            choco install nsis -y --no-progress
+          }
+          $env:PATH = "C:\Program Files (x86)\NSIS;$env:PATH"
+          echo "C:\Program Files (x86)\NSIS" >> $env:GITHUB_PATH
+          makensis /VERSION
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          xmake f -p windows -a x64 -m release --CROSSDESK_VERSION=1.7.8 --CROSSDESK_PORTABLE=false --USE_CUDA=false -y
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build
+        shell: pwsh
+        run: |
+          xmake b -y crossdesk
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package installer
+        shell: pwsh
+        run: |
+          ./apps/desktop/scripts/windows/pkg.ps1 -Version "1.7.8" -Arch x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem ./apps/desktop/scripts/windows/*.exe | Select-Object Name, Length
+
+      - name: Collect loose binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item -LiteralPath ./apps/desktop/scripts/windows/crossdesk-win-x64-*.exe -Destination out/ -Force
+          Copy-Item -Path ./build/windows/x64/release/*.exe -Destination out/ -Force
+          Copy-Item -Path ./build/windows/x64/release/*.dll -Destination out/ -Force
+          Get-ChildItem out | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zml-windows-x64
+          path: out/
